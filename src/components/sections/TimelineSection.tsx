@@ -1,6 +1,14 @@
 import TimelineItem from "../timeline/TimelineItem";
 
-export const timelineData = [
+type TimelineItemType = {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
+  align: "left" | "right";
+};
+
+export const timelineData: TimelineItemType[] = [
   {
     id: 1,
     title: "Hackathon Announcement",
