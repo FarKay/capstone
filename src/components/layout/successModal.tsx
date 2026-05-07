@@ -3,20 +3,22 @@
 import { Dialog } from "@headlessui/react";
 import Image from "next/image";
 
-export default function SuccessModal({ isOpen, onClose }) {
+type SuccessModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function SuccessModal({ isOpen, onClose }: SuccessModalProps) {
   return (
     <Dialog open={isOpen} onClose={onClose} className="relative z-50">
-      {/* BACKDROP */}
       <div
         className="fixed inset-0 bg-[#150E28] opacity-95"
         aria-hidden="true"
       />
 
-      {/* MODAL CONTAINER */}
       <div className="fixed inset-0 flex items-center justify-center px-[37px]">
         <Dialog.Panel className="relative w-full max-w-[699px] rounded-[5px] border border-[#D434FE]  py-[28px] px-[37px] sm:px-[60px] sm:pt-[50px] sm:pb-[70px] text-center shadow-lg">
           <div className="relative flex justify-center items-center mt-6">
-            {/* GREEN CHECK */}
             <Image
               src="/check.png"
               alt="success"
@@ -25,7 +27,6 @@ export default function SuccessModal({ isOpen, onClose }) {
               className="w-[174px] h-[174px] sm:w-[288px] sm:h-[288px] -translate-x-10 sm:-translate-x-24"
             />
 
-            {/* CELEBRATION GUY */}
             <Image
               src="/celebration.png"
               alt="celebration"

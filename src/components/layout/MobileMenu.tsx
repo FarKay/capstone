@@ -1,6 +1,11 @@
 import { CloseIcon } from "@/icons/closeicon";
 
-export default function MobileMenu({ isOpen, onClose }) {
+type MobileMenuProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   if (!isOpen) return null;
 
   return (
